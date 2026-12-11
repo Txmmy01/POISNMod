@@ -56,6 +56,8 @@ public final class PoisnScreen extends Screen {
         graphics.centeredText(font, "POISN UTILS", width / 2, panelTop + 17, TEXT);
         graphics.centeredText(font, Component.translatable("screen.poisnmod.subtitle"),
                 width / 2, panelTop + 34, MUTED);
+        graphics.centeredText(font, Component.translatable("screen.poisnmod.credits"),
+                width / 2, panelTop + panelHeight - 16, MUTED);
     }
 
     @Override
