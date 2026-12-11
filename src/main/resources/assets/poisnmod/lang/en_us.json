@@ -1,7 +1,12 @@
 {
   "key.category.poisnmod.main": "POISN Mod",
   "key.poisnmod.open_menu": "Open POISN menu",
+  "key.poisnmod.open_calculator": "Open calculator",
   "screen.poisnmod.subtitle": "UTILITY MENU",
   "screen.poisnmod.calculator": "Calculator",
-  "screen.poisnmod.sell_macro": "Sell Macro"
+  "screen.poisnmod.sell_macro": "Sell Macro",
+  "screen.poisnmod.expression": "Expression",
+  "screen.poisnmod.expression_hint": "e.g. (12 + 4) * 3",
+  "screen.poisnmod.calculator_hint": "Enter an expression and press =",
+  "screen.poisnmod.invalid_expression": "Invalid expression"
 }

@@ -34,10 +34,12 @@ public final class PoisnScreen extends Screen {
         int gap = 8;
 
         addRenderableWidget(Button.builder(Component.translatable("screen.poisnmod.calculator"),
-                button -> {}).bounds(buttonLeft, buttonTop, buttonWidth, buttonHeight).build());
+                button -> minecraft.gui.setScreen(new PoisnCalculatorScreen()))
+                .bounds(buttonLeft, buttonTop, buttonWidth, buttonHeight).build());
 
         addRenderableWidget(Button.builder(Component.translatable("screen.poisnmod.sell_macro"),
-                button -> {}).bounds(buttonLeft, buttonTop + buttonHeight + gap, buttonWidth, buttonHeight).build());
+                button -> {}).bounds(buttonLeft, buttonTop + buttonHeight + gap,
+                buttonWidth, buttonHeight).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.close"),
                 button -> onClose()).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 2,

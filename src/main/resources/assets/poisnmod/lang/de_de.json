@@ -1,7 +1,12 @@
 {
   "key.category.poisnmod.main": "POISN Mod",
   "key.poisnmod.open_menu": "POISN-Menü öffnen",
+  "key.poisnmod.open_calculator": "Taschenrechner öffnen",
   "screen.poisnmod.subtitle": "UTILITY-MENÜ",
   "screen.poisnmod.calculator": "Taschenrechner",
-  "screen.poisnmod.sell_macro": "Sell-Makro"
+  "screen.poisnmod.sell_macro": "Sell-Makro",
+  "screen.poisnmod.expression": "Rechenausdruck",
+  "screen.poisnmod.expression_hint": "z. B. (12 + 4) * 3",
+  "screen.poisnmod.calculator_hint": "Ausdruck eingeben und = drücken",
+  "screen.poisnmod.invalid_expression": "Ungültiger Ausdruck"
 }

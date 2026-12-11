@@ -14,21 +14,23 @@ public final class PoisnClient implements ClientModInitializer {
     );
 
     private static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping(
-                    "key.poisnmod.open_menu",
-                    InputConstants.Type.KEYSYM,
-                    GLFW.GLFW_KEY_RIGHT_SHIFT,
-                    CATEGORY
-            )
+            new KeyMapping("key.poisnmod.open_menu", InputConstants.Type.KEYSYM,
+                    GLFW.GLFW_KEY_RIGHT_SHIFT, CATEGORY)
+    );
+
+    private static final KeyMapping OPEN_CALCULATOR = KeyMappingHelper.registerKeyMapping(
+            new KeyMapping("key.poisnmod.open_calculator", InputConstants.Type.KEYSYM,
+                    GLFW.GLFW_KEY_KP_ADD, CATEGORY)
     );
 
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.consumeClick()) {
-                if (client.player != null) {
-                    client.gui.setScreen(new PoisnScreen());
-                }
+                if (client.player != null) client.gui.setScreen(new PoisnScreen());
+            }
+            while (OPEN_CALCULATOR.consumeClick()) {
+                if (client.player != null) client.gui.setScreen(new PoisnCalculatorScreen());
             }
         });
     }
