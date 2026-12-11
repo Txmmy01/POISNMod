@@ -19,7 +19,12 @@ public final class PoisnCalculatorScreen extends Screen {
     private int panelHeight;
 
     public PoisnCalculatorScreen() {
+        this(null);
+    }
+
+    public PoisnCalculatorScreen(Screen returnScreen) {
         super(Component.translatable("screen.poisnmod.calculator"));
+        this.returnScreen = returnScreen;
     }
 
     @Override
@@ -118,7 +123,7 @@ public final class PoisnCalculatorScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(new PoisnScreen());
+        minecraft.setScreen(returnScreen != null ? returnScreen : new PoisnScreen());
     }
 
     @Override
