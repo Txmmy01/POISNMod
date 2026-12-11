@@ -44,9 +44,9 @@ public final class PoisnCalculatorScreen extends Screen {
                 {"0", ".", "(", "+"},
                 {")", "⌫", "C", "="}
         };
-        int gap = 4;
+        int gap = 3;
         int buttonWidth = (innerWidth - gap * 3) / 4;
-        int buttonHeight = 20;
+        int buttonHeight = 18;
         int startY = panelTop + 82;
         for (int row = 0; row < keys.length; row++) {
             for (int col = 0; col < keys[row].length; col++) {
@@ -58,7 +58,7 @@ public final class PoisnCalculatorScreen extends Screen {
             }
         }
 
-        int closeY = Math.min(panelTop + panelHeight - 28, startY + keys.length * (buttonHeight + gap) + 2);
+        int closeY = Math.min(panelTop + panelHeight - 26, startY + keys.length * (buttonHeight + gap) + 2);
         addRenderableWidget(Button.builder(Component.translatable("gui.back"), button -> onClose())
                 .bounds(innerLeft, closeY, innerWidth, 20).build());
     }
