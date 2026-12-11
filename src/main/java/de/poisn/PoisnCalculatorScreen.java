@@ -11,7 +11,7 @@ public final class PoisnCalculatorScreen extends Screen {
     private static final int BORDER = 0xFF75D62A;
     private static final int TEXT = 0xFFF0F5EC;
     private static final int MUTED = 0xFF9BAA96;
-    private EditBox input;
+    private final Screen returnScreen;\n    private EditBox input;
     private String result = "";
     private int panelLeft;
     private int panelTop;
