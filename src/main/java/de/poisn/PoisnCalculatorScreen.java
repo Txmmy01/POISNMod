@@ -123,7 +123,7 @@ public final class PoisnCalculatorScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.setScreen(returnScreen != null ? returnScreen : new PoisnScreen());
+        minecraft.gui.setScreen(returnScreen != null ? returnScreen : new PoisnScreen());
     }
 
     @Override
