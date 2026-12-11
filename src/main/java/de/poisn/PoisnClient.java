@@ -1,0 +1,35 @@
+package de.poisn;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
+
+public final class PoisnClient implements ClientModInitializer {
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
+            Identifier.fromNamespaceAndPath("poisnmod", "main")
+    );
+
+    private static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(
+            new KeyMapping(
+                    "key.poisnmod.open_menu",
+                    InputConstants.Type.KEYSYM,
+                    GLFW.GLFW_KEY_RIGHT_SHIFT,
+                    CATEGORY
+            )
+    );
+
+    @Override
+    public void onInitializeClient() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (OPEN_MENU.consumeClick()) {
+                if (client.player != null) {
+                    client.gui.setScreen(new PoisnScreen());
+                }
+            }
+        });
+    }
+}
