@@ -155,8 +155,10 @@ public final class PoisnSellMacro {
             return;
         }
 
-        state = State.WAITING_FOR_CLOSE;
+        // No player inventory items remain: close the sell screen and stop.
+        // Never issue another /sell command for an empty inventory.
         client.gui.setScreen(null);
+        stop();
     }
 
     private static void verifyTransfer(Minecraft client) {
