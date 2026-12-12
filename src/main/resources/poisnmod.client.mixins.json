@@ -4,7 +4,6 @@
   "package": "de.poisn.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "InventoryScreenMixin",
     "FogRendererMixin",
     "SpriteContentsAccessor",
     "NoPumpkinOverlayMixin"
