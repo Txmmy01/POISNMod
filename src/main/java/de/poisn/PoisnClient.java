@@ -23,14 +23,23 @@ public final class PoisnClient implements ClientModInitializer {
                     GLFW.GLFW_KEY_KP_ADD, CATEGORY)
     );
 
+    private static final KeyMapping STOP_SELL_MACRO = KeyMappingHelper.registerKeyMapping(
+            new KeyMapping("key.poisnmod.stop_sell_macro", InputConstants.Type.KEYSYM,
+                    GLFW.GLFW_KEY_END, CATEGORY)
+    );
+
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            PoisnSellMacro.tick(client);
             while (OPEN_MENU.consumeClick()) {
                 if (client.player != null) client.gui.setScreen(new PoisnScreen());
             }
             while (OPEN_CALCULATOR.consumeClick()) {
                 if (client.player != null) client.gui.setScreen(new PoisnCalculatorScreen());
+            }
+            while (STOP_SELL_MACRO.consumeClick()) {
+                PoisnSellMacro.stop();
             }
         });
     }
