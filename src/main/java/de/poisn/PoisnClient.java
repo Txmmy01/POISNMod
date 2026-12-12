@@ -32,6 +32,7 @@ public final class PoisnClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             PoisnSellMacro.tick(client);
+            PoisnModules.onClientTick(client);
             while (OPEN_MENU.consumeClick()) {
                 if (client.player != null) client.gui.setScreen(new PoisnScreen());
             }
