@@ -4,9 +4,7 @@
   "package": "de.poisn.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "FogRendererMixin",
-    "SpriteContentsAccessor",
-    "NoPumpkinOverlayMixin"
+    "FogRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
