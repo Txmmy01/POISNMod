@@ -38,7 +38,10 @@ public final class PoisnScreen extends Screen {
                 .bounds(buttonLeft, buttonTop, buttonWidth, buttonHeight).build());
 
         addRenderableWidget(Button.builder(Component.translatable("screen.poisnmod.sell_macro"),
-                button -> {}).bounds(buttonLeft, buttonTop + buttonHeight + gap,
+                button -> {
+                    PoisnSellMacro.start(minecraft);
+                    onClose();
+                }).bounds(buttonLeft, buttonTop + buttonHeight + gap,
                 buttonWidth, buttonHeight).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.close"),
