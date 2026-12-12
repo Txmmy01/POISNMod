@@ -81,7 +81,6 @@ public final class PoisnModulesScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.fill(panelLeft - 1, panelTop - 1, panelLeft + panelWidth + 1,
                 panelTop + panelHeight + 1, BORDER);
         graphics.fill(panelLeft, panelTop, panelLeft + panelWidth,
@@ -89,6 +88,7 @@ public final class PoisnModulesScreen extends Screen {
         graphics.centeredText(font, "POISN MODULES", width / 2, panelTop + 17, TEXT);
         graphics.centeredText(font, Component.translatable("screen.poisnmod.modules_hint"),
                 width / 2, panelTop + 34, MUTED);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
