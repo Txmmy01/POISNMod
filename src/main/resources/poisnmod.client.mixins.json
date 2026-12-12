@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "InventoryScreenMixin",
-    "FogRendererMixin"
+    "FogRendererMixin",
+    "SpriteContentsAccessor",
+    "NoPumpkinOverlayMixin"
   ],
   "injectors": {
     "defaultRequire": 1
