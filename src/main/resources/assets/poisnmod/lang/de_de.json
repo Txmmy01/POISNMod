@@ -15,5 +15,6 @@
   "screen.poisnmod.expression": "Rechenausdruck",
   "screen.poisnmod.expression_hint": "z. B. (12 + 4) * 3",
   "screen.poisnmod.calculator_hint": "Ausdruck eingeben und = drücken",
-  "screen.poisnmod.invalid_expression": "Ungültiger Ausdruck"
+  "screen.poisnmod.invalid_expression": "Ungültiger Ausdruck",
+  "screen.poisnmod.advanced_xray_hint": "ADVANCED XRAY ENTHALTEN · G: MENÜ · \\\\: AN/AUS"
 }

@@ -15,5 +15,6 @@
   "screen.poisnmod.expression": "Expression",
   "screen.poisnmod.expression_hint": "e.g. (12 + 4) * 3",
   "screen.poisnmod.calculator_hint": "Enter an expression and press =",
-  "screen.poisnmod.invalid_expression": "Invalid expression"
+  "screen.poisnmod.invalid_expression": "Invalid expression",
+  "screen.poisnmod.advanced_xray_hint": "ADVANCED XRAY INCLUDED · G: CONFIG · \\\\: TOGGLE"
 }

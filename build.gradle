@@ -11,12 +11,16 @@ base {
 
 repositories {
     mavenCentral()
+    maven { url = "https://www.cursemaven.com" }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Bundled as a separate Fabric mod; keep its own mod id, entrypoint and mixins.
+    include "curse.maven:advanced-xray-fabric-edition-444663:8323096"
 }
 
 processResources {

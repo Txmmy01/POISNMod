@@ -79,6 +79,8 @@ public final class PoisnModulesScreen extends Screen {
         graphics.centeredText(font, "POISN MODULES", width / 2, panelTop + 17, TEXT);
         graphics.centeredText(font, Component.translatable("screen.poisnmod.modules_hint"),
                 width / 2, panelTop + 34, MUTED);
+        graphics.centeredText(font, Component.translatable("screen.poisnmod.advanced_xray_hint"),
+                width / 2, panelTop + panelHeight - 22, MUTED);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
