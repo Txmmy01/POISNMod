@@ -11,6 +11,7 @@
   "screen.poisnmod.fullbright": "Fullbright",
   "screen.poisnmod.clear_water": "Clear Water",
   "screen.poisnmod.clear_lava": "Clear Lava",
+  "screen.poisnmod.no_pumpkin_overlay": "No Pumpkin Overlay",
   "screen.poisnmod.sell_macro": "Sell Macro",
   "screen.poisnmod.expression": "Expression",
   "screen.poisnmod.expression_hint": "e.g. (12 + 4) * 3",
