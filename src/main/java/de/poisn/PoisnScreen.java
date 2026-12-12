@@ -23,29 +23,33 @@ public final class PoisnScreen extends Screen {
     @Override
     protected void init() {
         panelWidth = Math.max(180, Math.min(420, width - 24));
-        panelHeight = Math.max(150, Math.min(260, height - 20));
+        panelHeight = Math.max(170, Math.min(280, height - 20));
         panelLeft = (width - panelWidth) / 2;
         panelTop = (height - panelHeight) / 2;
 
         int buttonWidth = Math.min(280, panelWidth - 32);
         int buttonLeft = (width - buttonWidth) / 2;
-        int buttonTop = panelTop + Math.min(76, panelHeight / 3);
+        int buttonTop = panelTop + Math.min(70, panelHeight / 3);
         int buttonHeight = 20;
-        int gap = 8;
+        int gap = 7;
 
         addRenderableWidget(Button.builder(Component.translatable("screen.poisnmod.calculator"),
                 button -> minecraft.gui.setScreen(new PoisnCalculatorScreen()))
                 .bounds(buttonLeft, buttonTop, buttonWidth, buttonHeight).build());
 
+        addRenderableWidget(Button.builder(Component.translatable("screen.poisnmod.modules"),
+                button -> minecraft.gui.setScreen(new PoisnModulesScreen()))
+                .bounds(buttonLeft, buttonTop + buttonHeight + gap, buttonWidth, buttonHeight).build());
+
         addRenderableWidget(Button.builder(Component.translatable("screen.poisnmod.sell_macro"),
                 button -> {
                     PoisnSellMacro.start(minecraft);
                     onClose();
-                }).bounds(buttonLeft, buttonTop + buttonHeight + gap,
+                }).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 2,
                 buttonWidth, buttonHeight).build());
 
         addRenderableWidget(Button.builder(Component.translatable("gui.close"),
-                button -> onClose()).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 2,
+                button -> onClose()).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 3,
                 buttonWidth, buttonHeight).build());
     }
 
