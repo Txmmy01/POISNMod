@@ -90,7 +90,7 @@ public final class PoisnCalculatorScreen extends Screen {
 
     private void calculate() {
         try {
-            double value = new ExpressionParser(input.getValue()).parse();
+            double value = new ExpressionParser(input.getValue().replace(",", ".")).parse();
             if (!Double.isFinite(value)) throw new ArithmeticException();
             result = " = " + String.format(java.util.Locale.ROOT, "%.10f", value)
                     .replaceAll("0+$", "").replaceAll("\\.$", "");
@@ -115,7 +115,7 @@ public final class PoisnCalculatorScreen extends Screen {
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         if (super.keyPressed(event)) return true;
-        if (event.key() == 256) {
+        if (event.key() == 257 || event.key() == 335) {\n            calculate();\n            return true;\n        }\n        if (event.key() == 256) {
             onClose();
             return true;
         }
@@ -185,7 +185,15 @@ public final class PoisnCalculatorScreen extends Screen {
                 } else break;
             }
             if (start == position) throw new IllegalArgumentException();
-            return Double.parseDouble(source.substring(start, position));
+            double value = Double.parseDouble(source.substring(start, position));
+            if (position < source.length()) {
+                char suffix = Character.toLowerCase(source.charAt(position));
+                if (suffix == 'k' || suffix == 'm') {
+                    position++;
+                    value *= suffix == 'k' ? 1_000.0 : 1_000_000.0;
+                }
+            }
+            return value;
         }
 
         private boolean take(char expected) {
