@@ -4,7 +4,7 @@
   "key.poisnmod.open_calculator": "Open calculator",
   "key.poisnmod.stop_sell_macro": "Stop sell macro",
   "screen.poisnmod.subtitle": "UTILITY MENU",
-  "screen.poisnmod.credits": "Credits: Txmmy",
+  "screen.poisnmod.credits": "Credits: Code: TxmmyYT_ · Idea: Abgestellter",
   "screen.poisnmod.calculator": "Calculator",
   "screen.poisnmod.modules": "Modules",
   "screen.poisnmod.modules_hint": "VISUAL MODULES",
@@ -15,6 +15,5 @@
   "screen.poisnmod.expression": "Expression",
   "screen.poisnmod.expression_hint": "e.g. (12 + 4) * 3",
   "screen.poisnmod.calculator_hint": "Enter an expression and press =",
-  "screen.poisnmod.invalid_expression": "Invalid expression",
-  "screen.poisnmod.advanced_xray_hint": "ADVANCED XRAY INCLUDED · G: CONFIG · \\\\: TOGGLE"
+  "screen.poisnmod.invalid_expression": "Invalid expression"
 }

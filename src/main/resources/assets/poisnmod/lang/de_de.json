@@ -4,7 +4,7 @@
   "key.poisnmod.open_calculator": "Taschenrechner öffnen",
   "key.poisnmod.stop_sell_macro": "Sell-Makro stoppen",
   "screen.poisnmod.subtitle": "UTILITY-MENÜ",
-  "screen.poisnmod.credits": "Credits: Txmmy",
+  "screen.poisnmod.credits": "Credits: Code: TxmmyYT_ · Teilidee: Abgestellter",
   "screen.poisnmod.calculator": "Taschenrechner",
   "screen.poisnmod.modules": "Module",
   "screen.poisnmod.modules_hint": "VISUELLE MODULE",
@@ -15,6 +15,5 @@
   "screen.poisnmod.expression": "Rechenausdruck",
   "screen.poisnmod.expression_hint": "z. B. (12 + 4) * 3",
   "screen.poisnmod.calculator_hint": "Ausdruck eingeben und = drücken",
-  "screen.poisnmod.invalid_expression": "Ungültiger Ausdruck",
-  "screen.poisnmod.advanced_xray_hint": "ADVANCED XRAY ENTHALTEN · G: MENÜ · \\\\: AN/AUS"
+  "screen.poisnmod.invalid_expression": "Ungültiger Ausdruck"
 }

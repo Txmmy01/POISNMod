@@ -36,8 +36,13 @@ public final class FullbrightModule {
         }
     }
 
+    public static void onClientStopping(Minecraft client) {
+        enabled = false;
+        restoreGamma(client);
+    }
+
     private static void restoreGamma(Minecraft client) {
-        if (gammaCaptured) {
+        if (gammaCaptured && client != null) {
             client.options.gamma().set(previousGamma);
             gammaCaptured = false;
         }

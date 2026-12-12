@@ -2,6 +2,7 @@ package de.poisn;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
@@ -30,9 +31,16 @@ public final class PoisnClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        ClientLifecycleEvents.CLIENT_STOPPING.register(PoisnModules::onClientStopping);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             PoisnSellMacro.tick(client);
             PoisnModules.onClientTick(client);
+
+            if (client.player != null && GLFW.glfwGetKey(client.getWindow().handle(),
+                    GLFW.GLFW_KEY_END) == GLFW.GLFW_PRESS) {
+                PoisnSellMacro.stop();
+            }
+
             while (OPEN_MENU.consumeClick()) {
                 if (client.player != null) client.gui.setScreen(new PoisnScreen());
             }

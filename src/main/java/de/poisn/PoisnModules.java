@@ -33,4 +33,8 @@ public final class PoisnModules {
     public static void onClientTick(Minecraft client) {
         FullbrightModule.onClientTick(client);
     }
+
+    public static void onClientStopping(Minecraft client) {
+        FullbrightModule.onClientStopping(client);
+    }
 }
