@@ -18,10 +18,6 @@ public final class PoisnModules {
         return ClearLavaModule.isEnabled();
     }
 
-    public static boolean isNoPumpkinOverlay() {
-        return NoPumpkinOverlayModule.isEnabled();
-    }
-
     public static void toggleFullbright(Minecraft client) {
         FullbrightModule.toggle(client);
     }
@@ -32,10 +28,6 @@ public final class PoisnModules {
 
     public static void toggleClearLava() {
         ClearLavaModule.toggle();
-    }
-
-    public static void toggleNoPumpkinOverlay() {
-        NoPumpkinOverlayModule.toggle();
     }
 
     public static void onClientTick(Minecraft client) {
