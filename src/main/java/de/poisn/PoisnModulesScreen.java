@@ -23,7 +23,7 @@ public final class PoisnModulesScreen extends Screen {
     @Override
     protected void init() {
         panelWidth = Math.max(190, Math.min(360, width - 24));
-        panelHeight = Math.min(230, height - 20);
+        panelHeight = Math.min(260, height - 20);
         panelLeft = (width - panelWidth) / 2;
         panelTop = (height - panelHeight) / 2;
 
@@ -48,24 +48,35 @@ public final class PoisnModulesScreen extends Screen {
             rebuildWidgets();
         }).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 2, buttonWidth, buttonHeight).build());
 
+        addRenderableableWidget(Button.builder(noPumpkinOverlayLabel(), button -> {
+            PoisnModules.toggleNoPumpkinOverlay();
+            rebuildWidgets();
+        }).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 3, buttonWidth, buttonHeight).build());
+
         addRenderableWidget(Button.builder(Component.translatable("gui.back"),
                 button -> minecraft.gui.setScreen(new PoisnScreen()))
-                .bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 3, buttonWidth, buttonHeight).build());
+                .bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 4, buttonWidth, buttonHeight).build());
     }
 
     private Component fullbrightLabel() {
-        return Component.translatable("screen.poisnmod.fullbright")
-                .append(Component.literal(PoisnModules.isFullbright() ? " [ON]" : " [OFF]"));
+        return moduleLabel("screen.poisnmod.fullbright", PoisnModules.isFullbright());
     }
 
     private Component clearWaterLabel() {
-        return Component.translatable("screen.poisnmod.clear_water")
-                .append(Component.literal(PoisnModules.isClearWater() ? " [ON]" : " [OFF]"));
+        return moduleLabel("screen.poisnmod.clear_water", PoisnModules.isClearWater());
     }
 
     private Component clearLavaLabel() {
-        return Component.translatable("screen.poisnmod.clear_lava")
-                .append(Component.literal(PoisnModules.isClearLava() ? " [ON]" : " [OFF]"));
+        return moduleLabel("screen.poisnmod.clear_lava", PoisnModules.isClearLava());
+    }
+
+    private Component noPumpkinOverlayLabel() {
+        return moduleLabel("screen.poisnmod.no_pumpkin_overlay", PoisnModules.isNoPumpkinOverlay());
+    }
+
+    private Component moduleLabel(String translationKey, boolean enabled) {
+        return Component.translatable(translationKey)
+                .append(Component.literal(enabled ? " [ON]" : " [OFF]"));
     }
 
     @Override
