@@ -115,7 +115,11 @@ public final class PoisnCalculatorScreen extends Screen {
     @Override
     public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
         if (super.keyPressed(event)) return true;
-        if (event.key() == 257 || event.key() == 335) {\n            calculate();\n            return true;\n        }\n        if (event.key() == 256) {
+        if (event.key() == 257 || event.key() == 335) {
+            calculate();
+            return true;
+        }
+        if (event.key() == 256) {
             onClose();
             return true;
         }
