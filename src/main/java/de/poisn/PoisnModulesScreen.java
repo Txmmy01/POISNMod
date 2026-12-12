@@ -48,18 +48,13 @@ public final class PoisnModulesScreen extends Screen {
             rebuildWidgets();
         }).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 2, buttonWidth, buttonHeight).build());
 
-        addRenderableWidget(Button.builder(noPumpkinOverlayLabel(), button -> {
-            PoisnModules.toggleNoPumpkinOverlay();
-            rebuildWidgets();
-        }).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 3, buttonWidth, buttonHeight).build());
-
         addRenderableWidget(Button.builder(Component.translatable("gui.back"),
                 button -> minecraft.gui.setScreen(new PoisnScreen()))
-                .bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 4, buttonWidth, buttonHeight).build());
+                .bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 3, buttonWidth, buttonHeight).build());
     }
 
     private Component fullbrightLabel() {
-        return moduleLabel("screen.poisnmod.fullbright", PoisnModules.isFullbright());
+        return moduleLabel("screen.poisnmod.max_gamma", PoisnModules.isFullbright());
     }
 
     private Component clearWaterLabel() {
@@ -68,10 +63,6 @@ public final class PoisnModulesScreen extends Screen {
 
     private Component clearLavaLabel() {
         return moduleLabel("screen.poisnmod.clear_lava", PoisnModules.isClearLava());
-    }
-
-    private Component noPumpkinOverlayLabel() {
-        return moduleLabel("screen.poisnmod.no_pumpkin_overlay", PoisnModules.isNoPumpkinOverlay());
     }
 
     private Component moduleLabel(String translationKey, boolean enabled) {
