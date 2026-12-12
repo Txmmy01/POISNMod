@@ -2,7 +2,7 @@ package de.poisn;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 
 public final class PoisnSellMacro {
@@ -48,14 +48,14 @@ public final class PoisnSellMacro {
 
         switch (state) {
             case WAITING_FOR_GUI -> {
-                if (client.screen instanceof AbstractContainerScreen<?>) {
+                if (client.gui.screen() instanceof AbstractContainerScreen<?>) {
                     state = State.TRANSFERRING;
                     playerSlot = 0;
                 }
             }
             case TRANSFERRING -> transferNextSlot(client);
             case WAITING_FOR_CLOSE -> {
-                if (client.screen == null) {
+                if (client.gui.screen() == null) {
                     delay = 8;
                     client.player.connection.sendCommand("sell");
                     state = State.WAITING_FOR_GUI;
@@ -67,7 +67,7 @@ public final class PoisnSellMacro {
     }
 
     private static void transferNextSlot(Minecraft client) {
-        if (!(client.screen instanceof AbstractContainerScreen<?>)) {
+        if (!(client.gui.screen() instanceof AbstractContainerScreen<?>)) {
             state = State.WAITING_FOR_CLOSE;
             return;
         }
@@ -79,8 +79,8 @@ public final class PoisnSellMacro {
         while (playerSlot < menu.slots.size()) {
             Slot slot = menu.slots.get(playerSlot++);
             if (slot.container == inventory && slot.hasItem()) {
-                client.gameMode.handleInventoryMouseClick(
-                        menu.containerId, slot.index, 0, ClickType.QUICK_MOVE, player
+                client.gameMode.handleContainerInput(
+                        menu.containerId, slot.index, 0, ContainerInput.QUICK_MOVE, player
                 );
                 delay = 2;
                 return;
