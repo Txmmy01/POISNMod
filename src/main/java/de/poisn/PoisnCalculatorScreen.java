@@ -101,7 +101,6 @@ public final class PoisnCalculatorScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.fill(panelLeft - 1, panelTop - 1, panelLeft + panelWidth + 1,
                 panelTop + panelHeight + 1, BORDER);
         graphics.fill(panelLeft, panelTop, panelLeft + panelWidth,
@@ -110,6 +109,7 @@ public final class PoisnCalculatorScreen extends Screen {
         graphics.centeredText(font, result.isEmpty()
                 ? Component.translatable("screen.poisnmod.calculator_hint")
                 : Component.literal(result), width / 2, panelTop + 31, MUTED);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
