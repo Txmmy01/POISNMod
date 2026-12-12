@@ -48,7 +48,7 @@ public final class PoisnModulesScreen extends Screen {
             rebuildWidgets();
         }).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 2, buttonWidth, buttonHeight).build());
 
-        addRenderableableWidget(Button.builder(noPumpkinOverlayLabel(), button -> {
+        addRenderableWidget(Button.builder(noPumpkinOverlayLabel(), button -> {
             PoisnModules.toggleNoPumpkinOverlay();
             rebuildWidgets();
         }).bounds(buttonLeft, buttonTop + (buttonHeight + gap) * 3, buttonWidth, buttonHeight).build());
